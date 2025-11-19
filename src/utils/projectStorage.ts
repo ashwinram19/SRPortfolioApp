@@ -14,25 +14,38 @@ const clientList = [
   "Travellers TIHGI",
 ];
 
-// Define specific PDF URLs for certain clients
-const pdfUrlMap: Record<string, string> = {
-  "Aboitiz": "https://example.com/aboitiz-sr-2024.pdf",
-  "Ayala Corp": "https://example.com/ayala-corp-report.pdf",
+// Define specific PDF URLs for certain clients, now indexed by year
+const pdfUrlMap: Record<string, Record<number, string>> = {
+  "Aboitiz": {
+    2024: "https://example.com/aboitiz-sr-2024.pdf",
+    2023: "https://example.com/aboitiz-sr-2023.pdf", // Example for multiple years
+  },
+  "Ayala Corp": {
+    2024: "https://example.com/ayala-corp-report-2024.pdf",
+    2022: "https://example.com/ayala-corp-report-2022.pdf",
+  },
   // Add more specific client links here:
-  // "Client Name": "https://yourlink.com/report.pdf",
+  // "Client Name": {
+  //   2024: "https://yourlink.com/report_2024.pdf",
+  //   2023: "https://yourlink.com/report_2023.pdf",
+  // },
 };
 
 // Define the definitive list of hardcoded default projects
-const initialMockProjects: Project[] = clientList.map((client, index) => ({
-  id: `p${index + 1}`,
-  title: `Sustainability Report for ${client}`,
-  year: 2024 - (index % 3), // Distribute years between 2022, 2023, 2024
-  clientCompany: client,
-  coverImageUrl: "/placeholder.svg",
-  // Use the map to assign specific URLs, defaulting to '#' if not found
-  reportPdfUrl: pdfUrlMap[client] || "#", 
-  description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`,
-}));
+const initialMockProjects: Project[] = clientList.map((client, index) => {
+  const year = 2024 - (index % 3); // Distribute years between 2022, 2023, 2024
+  
+  return {
+    id: `p${index + 1}`,
+    title: `Sustainability Report for ${client}`,
+    year: year,
+    clientCompany: client,
+    coverImageUrl: "/placeholder.svg",
+    // Use the map to assign specific URLs based on client and year, defaulting to '#' if not found
+    reportPdfUrl: pdfUrlMap[client]?.[year] || "#", 
+    description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`,
+  };
+});
 
 // Helper function to save projects to Local Storage (synchronous internal helper)
 function saveProjects(projects: Project[]) {
@@ -80,11 +93,6 @@ function initializeProjects(): Project[] {
       // We merge the stored data with the default data, prioritizing stored data, 
       // but ensuring the ID is correct.
       mergedProjects.push({ ...defaultProject, ...storedMap.get(defaultProject.id)! });
-      
-      // IMPORTANT: If you want the hardcoded PDF URL to *always* override user edits, 
-      // you would use: mergedProjects.push({ ...storedMap.get(defaultProject.id)!, reportPdfUrl: defaultProject.reportPdfUrl });
-      // However, since the user asked for edits to take place, we prioritize the stored data.
-      mergedProjects.push(storedMap.get(defaultProject.id)!);
       
       // Remove this ID from the set of dynamic IDs so we know what's left (user-added)
       dynamicProjectIds.delete(defaultProject.id);
