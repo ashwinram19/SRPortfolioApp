@@ -1,15 +1,19 @@
 import React, { useMemo } from 'react';
-import { mockProjects, Project } from "@/data/projects";
+import { Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import { Separator } from "@/components/ui/separator";
+import { getProjects } from "@/utils/projectStorage";
 
 const Projects = () => {
+  // Fetch projects from local storage
+  const allProjects = getProjects();
+
   // Group projects by year
   const projectsByYear = useMemo(() => {
     const groups: Record<number, Project[]> = {};
     
     // Sort projects by year descending first
-    const sortedProjects = [...mockProjects].sort((a, b) => b.year - a.year);
+    const sortedProjects = [...allProjects].sort((a, b) => b.year - a.year);
 
     sortedProjects.forEach(project => {
       if (!groups[project.year]) {
@@ -18,7 +22,7 @@ const Projects = () => {
       groups[project.year].push(project);
     });
     return groups;
-  }, []);
+  }, [allProjects]); // Dependency on allProjects ensures re-grouping when data changes
 
   const years = Object.keys(projectsByYear).map(Number).sort((a, b) => b - a);
 
@@ -44,7 +48,7 @@ const Projects = () => {
         </div>
       ))}
       
-      {mockProjects.length === 0 && (
+      {allProjects.length === 0 && (
         <div className="text-center py-20">
           <p className="text-xl text-muted-foreground">No projects found.</p>
         </div>
