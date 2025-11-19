@@ -24,14 +24,10 @@ const pdfUrlMap: Record<string, Record<number, string>> = {
     2024: "https://example.com/ayala-corp-report-2024.pdf",
     2022: "https://example.com/ayala-corp-report-2022.pdf",
   },
-
-    "Travellers TIHGI": {
-    2024:"drive.google.com/file/d/19Ari3ToZE3V4oyKVq4xskzbTXc1SHl6p/view?usp=drive_link"
-    }
-  
-
-
-
+  "Travellers TIHGI": {
+    // Correcting the URL to include the protocol for validity
+    2024: "https://drive.google.com/file/d/19Ari3ToZE3V4oyKVq4xskzbTXc1SHl6p/view?usp=drive_link"
+  }
   // Add more specific client links here:
   // "Client Name": {
   //   2024: "https://yourlink.com/report_2024.pdf",
@@ -48,10 +44,10 @@ const initialMockProjects: Project[] = clientList.map((client, index) => {
     title: `Sustainability Report for ${client}`,
     year: year,
     clientCompany: client,
-    coverImageUrl: "/placeholder.svg",
+    coverImageUrl: "/placeholder.svg", // Placeholder image
     // Use the map to assign specific URLs based on client and year, defaulting to '#' if not found
     reportPdfUrl: pdfUrlMap[client]?.[year] || "#", 
-    description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`,
+    description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`, // Placeholder description
   };
 });
 
