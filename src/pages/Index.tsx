@@ -14,10 +14,14 @@ const Index = () => {
       </header>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center">
         <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-gray-900 dark:text-gray-50">
-          Pioneering <span className="text-primary">Social Responsibility</span>
+          ECC<span className="text-primary">International</span>
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
-          We are dedicated to driving meaningful change through strategic SR applications. Our commitment goes beyond business, focusing on sustainable development, community empowerment, and ethical governance.
+          The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
+
+This reporting is essential for investors, analysts, and stakeholders to gain insights into a companys ESG (Environmental, Social, and Governance) performance, aiding in valuation and understanding sustainability challenges.
+
+At ECCI, we view this reporting challenge as an opportunity. Our approach transcends mere compliance; we focus on crafting a compelling sustainability narrative that empowers decision-making. Utilizing our industry, regional, and technical expertise, we offer tailored solutions designed to streamline the entire reporting process, from strategy development to global reporting standards alignment.
         </p>
         
         <div className="space-y-4">
