@@ -17,7 +17,10 @@ const Index = () => {
           ECC <span className="text-primary">International</span>
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
-          We are dedicated to driving meaningful change through strategic SR applications. Our commitment goes beyond business, focusing on sustainable development, community empowerment, and ethical governance.
+         As a leading process improvement solutions provider in Southeast Asia, we harness our industry experience, global expertise and regional footprint to help our customers achieve better performance – our solutions range from maturity assessments and management systems implementation to certification and process automation across multiple domains and industries.
+
+         
+
         </p>
         
         <div className="space-y-4">
