@@ -14,13 +14,15 @@ const clientList = [
   "Travellers TIHGI",
 ];
 
+// Define the definitive list of hardcoded default projects
 const initialMockProjects: Project[] = clientList.map((client, index) => ({
   id: `p${index + 1}`,
   title: `Sustainability Report for ${client}`,
   year: 2024 - (index % 3), // Distribute years between 2022, 2023, 2024
   clientCompany: client,
   coverImageUrl: "/placeholder.svg",
-  reportPdfUrl: "#",
+  // Hardcoding a specific PDF link for the first project as an example
+  reportPdfUrl: index === 0 ? "https://example.com/aboitiz-sr-2024.pdf" : "#", 
   description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`,
 }));
 
@@ -29,23 +31,65 @@ function saveProjects(projects: Project[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
 }
 
-// Initialize data if local storage is empty or corrupted (synchronous internal helper)
+/**
+ * Initializes data by merging hardcoded defaults with existing dynamic data from Local Storage.
+ * This ensures new hardcoded defaults are added, and user edits to existing projects are preserved.
+ */
 function initializeProjects(): Project[] {
+  let storedProjects: Project[] = [];
   const storedData = localStorage.getItem(STORAGE_KEY);
+
   if (storedData) {
     try {
-      const projects = JSON.parse(storedData) as Project[];
-      if (projects.every(p => p.id)) {
-        return projects;
+      storedProjects = JSON.parse(storedData) as Project[];
+      // Basic validation
+      if (!Array.isArray(storedProjects) || !storedProjects.every(p => p.id)) {
+        storedProjects = []; // Reset if corrupted
+        console.warn("Stored projects data corrupted, initializing merge from scratch.");
       }
     } catch (e) {
-      console.error("Failed to parse stored projects, resetting data.", e);
+      console.error("Failed to parse stored projects, starting merge from scratch.", e);
+      storedProjects = [];
     }
   }
 
-  // If initialization fails or data is missing, use mock data
-  saveProjects(initialMockProjects);
-  return initialMockProjects;
+  // 1. Create a map of existing projects from Local Storage for quick lookup
+  const storedMap = new Map<string, Project>();
+  const dynamicProjectIds = new Set<string>();
+
+  storedProjects.forEach(p => {
+    storedMap.set(p.id, p);
+    // Track all IDs present in storage
+    dynamicProjectIds.add(p.id);
+  });
+
+  const mergedProjects: Project[] = [];
+
+  // 2. Process hardcoded defaults: use stored version if available (preserving edits)
+  initialMockProjects.forEach(defaultProject => {
+    if (storedMap.has(defaultProject.id)) {
+      // If the default project exists in storage, use the stored (potentially edited) version
+      mergedProjects.push(storedMap.get(defaultProject.id)!);
+      // Remove this ID from the set of dynamic IDs so we know what's left (user-added)
+      dynamicProjectIds.delete(defaultProject.id);
+    } else {
+      // This is a new hardcoded default, add it
+      mergedProjects.push(defaultProject);
+    }
+  });
+
+  // 3. Add remaining projects from Local Storage (these are user-added projects)
+  storedProjects.forEach(storedProject => {
+    if (dynamicProjectIds.has(storedProject.id)) {
+      // If the ID is still in dynamicProjectIds, it means it was a user-added project
+      mergedProjects.push(storedProject);
+    }
+  });
+
+  // 4. Save the merged list back to Local Storage
+  saveProjects(mergedProjects);
+  
+  return mergedProjects;
 }
 
 // --- ASYNCHRONOUS API SIMULATION FUNCTIONS ---
@@ -53,7 +97,7 @@ function initializeProjects(): Project[] {
 export async function getProjects(): Promise<Project[]> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // In a real app, this would be an API fetch call
+      // Ensure initialization/merging happens before returning data
       const projects = initializeProjects();
       resolve(projects);
     }, NETWORK_DELAY);
@@ -63,10 +107,10 @@ export async function getProjects(): Promise<Project[]> {
 export async function addProject(projectData: Omit<Project, "id">): Promise<Project> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const projects = initializeProjects();
+      const projects = initializeProjects(); 
       const newProject: Project = {
         ...projectData,
-        id: crypto.randomUUID(),
+        id: crypto.randomUUID(), 
       };
       projects.push(newProject);
       saveProjects(projects);
