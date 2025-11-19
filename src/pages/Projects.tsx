@@ -3,13 +3,21 @@ import { Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import { Separator } from "@/components/ui/separator";
 import { getProjects } from "@/utils/projectStorage";
+import { useQuery } from "@tanstack/react-query";
+import { projectKeys } from "@/hooks/queryKeys";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const Projects = () => {
-  // Fetch projects from local storage
-  const allProjects = getProjects();
+  // Fetch projects using React Query
+  const { data: allProjects, isLoading, isError } = useQuery({
+    queryKey: projectKeys.lists(),
+    queryFn: getProjects,
+  });
 
   // Group projects by year
   const projectsByYear = useMemo(() => {
+    if (!allProjects) return {};
+
     const groups: Record<number, Project[]> = {};
     
     // Sort projects by year descending first
@@ -22,9 +30,32 @@ const Projects = () => {
       groups[project.year].push(project);
     });
     return groups;
-  }, [allProjects]); // Dependency on allProjects ensures re-grouping when data changes
+  }, [allProjects]);
 
   const years = Object.keys(projectsByYear).map(Number).sort((a, b) => b - a);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <h1 className="text-4xl font-bold text-center mb-4">Our SR Projects Portfolio</h1>
+        <p className="text-center text-lg text-muted-foreground mb-10">Loading projects...</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {[...Array(8)].map((_, i) => (
+            <Skeleton key={i} className="h-96 w-full" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (isError || !allProjects) {
+    return (
+      <div className="container mx-auto py-20 text-center">
+        <h1 className="text-4xl font-bold mb-4 text-destructive">Error</h1>
+        <p className="text-xl text-muted-foreground">Failed to load projects. Please try again later.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">

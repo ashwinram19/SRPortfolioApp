@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { showSuccess, showError } from "@/utils/toast";
 import ImageDropzone from "./ImageDropzone";
+import { Loader2 } from "lucide-react";
 
 // Define the schema for validation
 const projectFormSchema = z.object({
@@ -27,9 +28,10 @@ interface ProjectFormProps {
   initialData?: Project;
   onSubmit: (data: Omit<Project, "id">) => void;
   onCancel: () => void;
+  isSubmitting: boolean;
 }
 
-const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCancel }) => {
+const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCancel, isSubmitting }) => {
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectFormSchema),
     defaultValues: initialData ? {
@@ -50,22 +52,8 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
   });
 
   const handleSubmit = (values: ProjectFormValues) => {
-    try {
-      onSubmit(values);
-      showSuccess(initialData ? "Project updated successfully!" : "Project added successfully!");
-      if (!initialData) {
-        form.reset({
-          title: "",
-          clientCompany: "",
-          year: new Date().getFullYear(),
-          description: "",
-          coverImageUrl: "/placeholder.svg",
-          reportPdfUrl: "#",
-        }); // Clear form after adding new project
-      }
-    } catch (error) {
-      showError("Failed to save project.");
-    }
+    // Submission logic moved to AdminDashboard via onSubmit prop
+    onSubmit(values);
   };
 
   return (
@@ -78,7 +66,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
             <FormItem>
               <FormLabel>Title</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Sustainable Future Initiative" {...field} />
+                <Input placeholder="e.g., Sustainable Future Initiative" {...field} disabled={isSubmitting} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -92,7 +80,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
               <FormItem>
                 <FormLabel>Client Company</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., GreenCorp Energy" {...field} />
+                  <Input placeholder="e.g., GreenCorp Energy" {...field} disabled={isSubmitting} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -110,6 +98,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
                     placeholder="e.g., 2024" 
                     {...field} 
                     onChange={e => field.onChange(parseInt(e.target.value))} 
+                    disabled={isSubmitting}
                   />
                 </FormControl>
                 <FormMessage />
@@ -128,6 +117,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
                 <ImageDropzone 
                   value={field.value} 
                   onChange={field.onChange} 
+                  disabled={isSubmitting}
                 />
               </FormControl>
               <FormMessage />
@@ -142,7 +132,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
             <FormItem>
               <FormLabel>Report PDF URL</FormLabel>
               <FormControl>
-                <Input placeholder="#" {...field} />
+                <Input placeholder="#" {...field} disabled={isSubmitting} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -155,7 +145,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
             <FormItem>
               <FormLabel>Description</FormLabel>
               <FormControl>
-                <Textarea placeholder="Detailed description of the project..." rows={4} {...field} />
+                <Textarea placeholder="Detailed description of the project..." rows={4} {...field} disabled={isSubmitting} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -163,10 +153,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
         />
         
         <div className="flex justify-end space-x-2 pt-4">
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
             Cancel
           </Button>
-          <Button type="submit">
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {initialData ? "Save Changes" : "Add Project"}
           </Button>
         </div>

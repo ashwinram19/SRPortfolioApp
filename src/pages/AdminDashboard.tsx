@@ -1,38 +1,65 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Project } from "@/data/projects";
 import { getProjects, addProject, updateProject, deleteProject } from "@/utils/projectStorage";
 import ProjectTable from "@/components/ProjectTable";
 import ProjectForm from "@/components/ProjectForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, Loader2 } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { projectKeys } from "@/hooks/queryKeys";
+import { showSuccess, showError } from "@/utils/toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const AdminDashboard = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
+  const queryClient = useQueryClient();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | undefined>(undefined);
 
-  // Load projects on mount
-  useEffect(() => {
-    setProjects(getProjects());
-  }, []);
+  // 1. Fetch Projects (Read)
+  const { data: projects, isLoading, isError } = useQuery({
+    queryKey: projectKeys.lists(),
+    queryFn: getProjects,
+  });
 
-  const refreshProjects = () => {
-    // Force re-read from local storage
-    setProjects(getProjects());
-  };
+  // 2. Add/Update Project (Mutate)
+  const projectMutation = useMutation({
+    mutationFn: (data: Omit<Project, "id">) => {
+      if (editingProject) {
+        return updateProject(editingProject.id, data);
+      } else {
+        return addProject(data);
+      }
+    },
+    onSuccess: () => {
+      // Invalidate the query to refetch the list and update the UI
+      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
+      showSuccess(editingProject ? "Project updated successfully!" : "Project added successfully!");
+      setIsFormOpen(false);
+      setEditingProject(undefined);
+    },
+    onError: (error) => {
+      console.log("Mutation error:", error);
+      showError(`Failed to ${editingProject ? 'update' : 'add'} project.`);
+    },
+  });
+
+  // 3. Delete Project (Mutate)
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteProject(id),
+    onSuccess: () => {
+      // Invalidate the query to refetch the list and update the UI
+      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
+      // Success toast is handled in ProjectTable after confirmation
+    },
+    onError: (error) => {
+      console.log("Delete error:", error);
+      showError("Failed to delete project.");
+    },
+  });
 
   const handleAddOrUpdateProject = (data: Omit<Project, "id">) => {
-    if (editingProject) {
-      updateProject(editingProject.id, data);
-    } else {
-      addProject(data);
-    }
-    
-    // Close form and reset editing state
-    setIsFormOpen(false);
-    setEditingProject(undefined);
-    refreshProjects();
+    projectMutation.mutate(data);
   };
 
   const handleEdit = (project: Project) => {
@@ -41,8 +68,7 @@ const AdminDashboard = () => {
   };
 
   const handleDelete = (id: string) => {
-    deleteProject(id);
-    refreshProjects();
+    deleteMutation.mutate(id);
   };
 
   const handleCancel = () => {
@@ -55,6 +81,8 @@ const AdminDashboard = () => {
     setIsFormOpen(true);
   }
 
+  const isMutating = projectMutation.isPending || deleteMutation.isPending;
+
   return (
     <div className="container mx-auto py-10 px-4 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard: Project Management</h1>
@@ -65,7 +93,7 @@ const AdminDashboard = () => {
             {editingProject ? `Edit Project: ${editingProject.title}` : "Project Form"}
           </CardTitle>
           {!isFormOpen && (
-            <Button onClick={handleOpenForm} className="flex items-center gap-2">
+            <Button onClick={handleOpenForm} className="flex items-center gap-2" disabled={isMutating}>
               <PlusCircle className="h-4 w-4" /> Add Project
             </Button>
           )}
@@ -76,6 +104,7 @@ const AdminDashboard = () => {
               initialData={editingProject}
               onSubmit={handleAddOrUpdateProject}
               onCancel={handleCancel}
+              isSubmitting={projectMutation.isPending}
             />
           </CardContent>
         )}
@@ -83,16 +112,36 @@ const AdminDashboard = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl font-medium">Existing Projects ({projects.length})</CardTitle>
+          <CardTitle className="text-xl font-medium">Existing Projects ({projects?.length ?? 0})</CardTitle>
         </CardHeader>
         <CardContent>
-          <ProjectTable 
-            projects={projects} 
-            onEdit={handleEdit} 
-            onDelete={handleDelete} 
-          />
+          {isLoading ? (
+            <div className="flex justify-center items-center h-48">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <p className="ml-2 text-muted-foreground">Loading projects...</p>
+            </div>
+          ) : isError ? (
+            <div className="text-center py-10 text-destructive">
+              Failed to load projects from storage.
+            </div>
+          ) : (
+            <ProjectTable 
+              projects={projects || []} 
+              onEdit={handleEdit} 
+              onDelete={handleDelete} 
+              isDeleting={deleteMutation.isPending}
+            />
+          )}
         </CardContent>
       </Card>
+      
+      {/* Global loading indicator for mutations */}
+      {isMutating && (
+        <div className="fixed bottom-4 right-4 p-3 bg-primary text-primary-foreground rounded-lg shadow-lg flex items-center gap-2 z-50">
+          <Loader2 className="h-4 w-4 animate-spin" />
+          Saving data...
+        </div>
+      )}
     </div>
   );
 };
