@@ -74,7 +74,7 @@ const Projects = () => {
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
       <h1 className="text-4xl font-bold text-center mb-4">Our SR Projects Portfolio</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">
-        Showcasing our commitment to Social Responsibility through impactful projects worldwide.
+        Showcasing our commitment to Social Responsibility through impactful projects.
       </p>
 
       {years.map(year => (
