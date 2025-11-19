@@ -13,8 +13,8 @@ const Index = () => {
         </Link>
       </header>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center">
-        <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-gray-900 dark:text-gray-50">
-          ECC <span className="text-primary">International</span>
+        <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-primary">
+          ECC International
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
           The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
