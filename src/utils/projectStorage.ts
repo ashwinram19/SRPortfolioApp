@@ -14,6 +14,14 @@ const clientList = [
   "Travellers TIHGI",
 ];
 
+// Define specific PDF URLs for certain clients
+const pdfUrlMap: Record<string, string> = {
+  "Aboitiz": "https://example.com/aboitiz-sr-2024.pdf",
+  "Ayala Corp": "https://example.com/ayala-corp-report.pdf",
+  // Add more specific client links here:
+  // "Client Name": "https://yourlink.com/report.pdf",
+};
+
 // Define the definitive list of hardcoded default projects
 const initialMockProjects: Project[] = clientList.map((client, index) => ({
   id: `p${index + 1}`,
@@ -21,8 +29,8 @@ const initialMockProjects: Project[] = clientList.map((client, index) => ({
   year: 2024 - (index % 3), // Distribute years between 2022, 2023, 2024
   clientCompany: client,
   coverImageUrl: "/placeholder.svg",
-  // Hardcoding a specific PDF link for the first project as an example
-  reportPdfUrl: index === 0 ? "https://example.com/aboitiz-sr-2024.pdf" : "#", 
+  // Use the map to assign specific URLs, defaulting to '#' if not found
+  reportPdfUrl: pdfUrlMap[client] || "#", 
   description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`,
 }));
 
@@ -69,7 +77,15 @@ function initializeProjects(): Project[] {
   initialMockProjects.forEach(defaultProject => {
     if (storedMap.has(defaultProject.id)) {
       // If the default project exists in storage, use the stored (potentially edited) version
+      // We merge the stored data with the default data, prioritizing stored data, 
+      // but ensuring the ID is correct.
+      mergedProjects.push({ ...defaultProject, ...storedMap.get(defaultProject.id)! });
+      
+      // IMPORTANT: If you want the hardcoded PDF URL to *always* override user edits, 
+      // you would use: mergedProjects.push({ ...storedMap.get(defaultProject.id)!, reportPdfUrl: defaultProject.reportPdfUrl });
+      // However, since the user asked for edits to take place, we prioritize the stored data.
       mergedProjects.push(storedMap.get(defaultProject.id)!);
+      
       // Remove this ID from the set of dynamic IDs so we know what's left (user-added)
       dynamicProjectIds.delete(defaultProject.id);
     } else {
