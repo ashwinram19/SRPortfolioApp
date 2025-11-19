@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight, Lock, Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Index = () => {
@@ -13,26 +13,24 @@ const Index = () => {
         </Link>
       </header>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center">
+        
+        <Leaf className="h-16 w-16 text-primary mb-4" />
+        
         <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-gray-900 dark:text-gray-50">
-          ECC <span className="text-primary">International</span>
+          Pioneering <span className="text-primary">Sustainable Solutions</span>
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
-The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
-
-This reporting is essential for investors, analysts, and stakeholders to gain insights into a companys ESG (Environmental, Social, and Governance) performance, aiding in valuation and understanding sustainability challenges.
-
-At ECCI, we view this reporting challenge as an opportunity. Our approach transcends mere compliance; we focus on crafting a compelling sustainability narrative that empowers decision-making. Utilizing our industry, regional, and technical expertise, we offer tailored solutions designed to streamline the entire reporting process, from strategy development to global reporting standards alignment.
-
+          Driving global change through strategic environmental, social, and governance (ESG) initiatives. We partner with clients to build a resilient and responsible future.
         </p>
         
         <div className="space-y-4">
           <Link to="/projects">
-            <Button size="lg" className="text-lg px-8 py-6">
-              See All SR Projects
+            <Button size="lg" className="text-lg px-8 py-6 shadow-lg hover:shadow-xl">
+              Explore Our Impact Projects
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
-          <p className="text-sm text-muted-foreground">Organized by year and client company.</p>
+          <p className="text-sm text-muted-foreground">View our portfolio of environmental and social responsibility projects.</p>
         </div>
       </main>
     </div>
