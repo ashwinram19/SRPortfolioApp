@@ -17,14 +17,11 @@ const Index = () => {
           ECC <span className="text-primary">International</span>
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
-In an era where corporate responsibility is non-negotiable, the need for sustainability reporting has become paramount for companies striving for long-term success. 
+The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
 
-While sustainability reporting has increasingly become a regulatory requirement in several jurisdictions, including the Philippines (SEC guidelines), it is also a powerful tool for investors and analysts to gain insights on a company’s sustainability performance covering ESG (Environmental, Social, and Governance) aspects, to aid their analysis during valuation; and for other stakeholders to learn how the business copes with its sustainability challenges. Catering to these needs through sustainability reporting can be challenging.
+This reporting is essential for investors, analysts, and stakeholders to gain insights into a companys ESG (Environmental, Social, and Governance) performance, aiding in valuation and understanding sustainability challenges.
 
-At ECCI, we perceive this challenge as an opportunity for innovation and growth. Our approach to sustainability reporting goes beyond mere compliance; it’s about crafting a narrative that resonates with stakeholders and empowers decision-making. 
-
-Through a combination of industry knowledge, regional experience, sustainability expertise and technology, we offer a suite of tailored solutions designed to streamline the reporting process – from establishing a robust sustainability strategy to aligning with global reporting standards.
-
+At ECCI, we view this reporting challenge as an opportunity. Our approach transcends mere compliance; we focus on crafting a compelling sustainability narrative that empowers decision-making. Utilizing our industry, regional, and technical expertise, we offer tailored solutions designed to streamline the entire reporting process, from strategy development to global reporting standards alignment.
 
         </p>
         
