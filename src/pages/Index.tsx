@@ -4,19 +4,19 @@ import { Link } from "react-router-dom";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFD21F]">
+    <div className="min-h-screen flex flex-col">
       <header className="w-full p-4 flex justify-end">
         <Link to="/admin/login">
-          <Button variant="ghost" size="sm" className="flex items-center gap-1 text-gray-800 hover:text-gray-900">
+          <Button variant="ghost" size="sm" className="flex items-center gap-1">
             <Lock className="h-4 w-4" /> Admin
           </Button>
         </Link>
       </header>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center">
-        <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-gray-900">
+        <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-gray-900 dark:text-gray-50">
           ECC <span className="text-primary">International</span>
         </h1>
-        <p className="max-w-3xl text-xl text-gray-800 mb-10">
+        <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
           The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
 
 This reporting is essential for investors, analysts, and stakeholders to gain insights into a companys ESG (Environmental, Social, and Governance) performance, aiding in valuation and understanding sustainability challenges.
@@ -31,7 +31,7 @@ At ECCI, we view this reporting challenge as an opportunity. Our approach transc
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
-          <p className="text-sm text-gray-700">Organized by year and client company.</p>
+          <p className="text-sm text-muted-foreground">Organized by year and client company.</p>
         </div>
       </main>
     </div>
