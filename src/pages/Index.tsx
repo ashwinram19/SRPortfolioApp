@@ -17,9 +17,12 @@ const Index = () => {
           ECC <span className="text-primary">International</span>
         </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
-         As a leading process improvement solutions provider in Southeast Asia, we harness our industry experience, global expertise and regional footprint to help our customers achieve better performance – our solutions range from maturity assessments and management systems implementation to certification and process automation across multiple domains and industries.
+In an era where corporate responsibility is non-negotiable, the need for sustainability reporting has become paramount for companies striving for long-term success. While sustainability reporting has increasingly become a regulatory requirement in several jurisdictions, including the Philippines (SEC guidelines), it is also a powerful tool for investors and analysts to gain insights on a company’s sustainability performance covering ESG (Environmental, Social, and Governance) aspects, to aid their analysis during valuation; and for other stakeholders to learn how the business copes with its sustainability challenges. Catering to these needs through sustainability reporting can be challenging.
 
-         
+At ECCI, we perceive this challenge as an opportunity for innovation and growth. Our approach to sustainability reporting goes beyond mere compliance; it’s about crafting a narrative that resonates with stakeholders and empowers decision-making. 
+
+Through a combination of industry knowledge, regional experience, sustainability expertise and technology, we offer a suite of tailored solutions designed to streamline the reporting process – from establishing a robust sustainability strategy to aligning with global reporting standards.
+
 
         </p>
         
