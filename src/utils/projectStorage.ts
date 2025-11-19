@@ -25,7 +25,7 @@ const pdfUrlMap: Record<string, Record<number, string>> = {
     2022: "https://example.com/ayala-corp-report-2022.pdf",
   },
 
-    "Travellers TIHGI"{
+    "Travellers TIHGI": {
     2024:"drive.google.com/file/d/19Ari3ToZE3V4oyKVq4xskzbTXc1SHl6p/view?usp=drive_link"
     }
   
