@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { showSuccess, showError } from "@/utils/toast";
+import { showSuccess } from "@/utils/toast";
 import React, { useState } from "react";
 
 const AdminLogin = () => {
@@ -14,14 +14,9 @@ const AdminLogin = () => {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simple simulated authentication check
-    if (email === "admin@dyad.sh" && password === "password") {
-      showSuccess("Login successful! Redirecting to dashboard.");
-      // In a real app, we would set a token/session here.
-      navigate("/admin/dashboard");
-    } else {
-      showError("Invalid credentials. Use admin@dyad.sh / password");
-    }
+    // Allowing any sign-in for development purposes
+    showSuccess("Login successful! Redirecting to dashboard.");
+    navigate("/admin/dashboard");
   };
 
   return (
@@ -30,7 +25,7 @@ const AdminLogin = () => {
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Admin Login</CardTitle>
           <CardDescription>
-            Enter your credentials to access the project management dashboard. (Hint: admin@dyad.sh / password)
+            Enter your credentials to access the project management dashboard.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
