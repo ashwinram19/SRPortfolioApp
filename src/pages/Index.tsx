@@ -1,4 +1,3 @@
-import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -24,7 +23,6 @@ const Index = () => {
           <p className="text-sm text-muted-foreground">Organized by year and client company.</p>
         </div>
       </main>
-      <MadeWithDyad />
     </div>
   );
 };
