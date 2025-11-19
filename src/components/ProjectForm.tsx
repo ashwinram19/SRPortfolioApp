@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { showSuccess, showError } from "@/utils/toast";
+import ImageDropzone from "./ImageDropzone";
 
 // Define the schema for validation
 const projectFormSchema = z.object({
@@ -15,7 +16,8 @@ const projectFormSchema = z.object({
   clientCompany: z.string().min(2, { message: "Client company must be specified." }),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 1, { message: "Year is invalid." }),
   description: z.string().min(10, { message: "Description must be at least 10 characters." }),
-  coverImageUrl: z.string().url({ message: "Must be a valid URL." }).default("/placeholder.svg"),
+  // Relaxing validation for coverImageUrl to allow Base64 strings
+  coverImageUrl: z.string().min(1, { message: "Cover image is required." }).default("/placeholder.svg"),
   reportPdfUrl: z.string().url({ message: "Must be a valid URL." }).default("#"),
 });
 
@@ -115,19 +117,24 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
             )}
           />
         </div>
+        
         <FormField
           control={form.control}
           name="coverImageUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Cover Image URL</FormLabel>
+              <FormLabel>Cover Image (Drag & Drop or Click)</FormLabel>
               <FormControl>
-                <Input placeholder="/placeholder.svg" {...field} />
+                <ImageDropzone 
+                  value={field.value} 
+                  onChange={field.onChange} 
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
+        
         <FormField
           control={form.control}
           name="reportPdfUrl"
