@@ -1,18 +1,31 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import { Separator } from "@/components/ui/separator";
 import { getProjects } from "@/utils/projectStorage";
-import { useQuery } from "@tanstack/react-query";
-import { projectKeys } from "@/hooks/queryKeys";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const Projects = () => {
-  // Fetch projects using React Query
-  const { data: allProjects, isLoading, isError } = useQuery({
-    queryKey: projectKeys.lists(),
-    queryFn: getProjects,
-  });
+  const [allProjects, setAllProjects] = useState<Project[] | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        setIsLoading(true);
+        const data = await getProjects();
+        setAllProjects(data);
+        setIsError(false);
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchProjects();
+  }, []);
 
   // Group projects by year
   const projectsByYear = useMemo(() => {

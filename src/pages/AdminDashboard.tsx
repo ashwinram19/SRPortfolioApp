@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Project } from "@/data/projects";
 import { getProjects, addProject, updateProject, deleteProject } from "@/utils/projectStorage";
 import ProjectTable from "@/components/ProjectTable";
@@ -6,69 +6,77 @@ import ProjectForm from "@/components/ProjectForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PlusCircle, Loader2 } from "lucide-react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { projectKeys } from "@/hooks/queryKeys";
 import { showSuccess, showError } from "@/utils/toast";
-import { Skeleton } from "@/components/ui/skeleton";
 
 const AdminDashboard = () => {
-  const queryClient = useQueryClient();
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | undefined>(undefined);
+  const [isMutating, setIsMutating] = useState(false); // Combined mutation state
 
-  // 1. Fetch Projects (Read)
-  const { data: projects, isLoading, isError } = useQuery({
-    queryKey: projectKeys.lists(),
-    queryFn: getProjects,
-  });
+  const fetchProjects = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const data = await getProjects();
+      setProjects(data);
+      setIsError(false);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-  // 2. Add/Update Project (Mutate)
-  const projectMutation = useMutation({
-    mutationFn: (data: Omit<Project, "id">) => {
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
+
+  const handleAddOrUpdateProject = async (data: Omit<Project, "id">) => {
+    setIsMutating(true);
+    try {
       if (editingProject) {
-        return updateProject(editingProject.id, data);
+        await updateProject(editingProject.id, data);
+        showSuccess("Project updated successfully!");
       } else {
-        return addProject(data);
+        await addProject(data);
+        showSuccess("Project added successfully!");
       }
-    },
-    onSuccess: () => {
-      // Invalidate the query to refetch the list and update the UI
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      showSuccess(editingProject ? "Project updated successfully!" : "Project added successfully!");
+      
+      // Refetch data after successful mutation
+      await fetchProjects(); 
+      
       setIsFormOpen(false);
       setEditingProject(undefined);
-    },
-    onError: (error) => {
-      console.log("Mutation error:", error);
+    } catch (error) {
+      console.error("Mutation error:", error);
       showError(`Failed to ${editingProject ? 'update' : 'add'} project.`);
-    },
-  });
+    } finally {
+      setIsMutating(false);
+    }
+  };
 
-  // 3. Delete Project (Mutate)
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => deleteProject(id),
-    onSuccess: () => {
-      // Invalidate the query to refetch the list and update the UI
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      // Success toast is handled in ProjectTable after confirmation
-    },
-    onError: (error) => {
-      console.log("Delete error:", error);
+  const handleDelete = async (id: string) => {
+    setIsMutating(true);
+    try {
+      await deleteProject(id);
+      showSuccess("Project deleted successfully!");
+      
+      // Refetch data after successful deletion
+      await fetchProjects(); 
+    } catch (error) {
+      console.error("Delete error:", error);
       showError("Failed to delete project.");
-    },
-  });
-
-  const handleAddOrUpdateProject = (data: Omit<Project, "id">) => {
-    projectMutation.mutate(data);
+    } finally {
+      setIsMutating(false);
+    }
   };
 
   const handleEdit = (project: Project) => {
     setEditingProject(project);
     setIsFormOpen(true);
-  };
-
-  const handleDelete = (id: string) => {
-    deleteMutation.mutate(id);
   };
 
   const handleCancel = () => {
@@ -80,8 +88,6 @@ const AdminDashboard = () => {
     setEditingProject(undefined); // Ensure we are in 'add' mode
     setIsFormOpen(true);
   }
-
-  const isMutating = projectMutation.isPending || deleteMutation.isPending;
 
   return (
     <div className="container mx-auto py-10 px-4 sm:px-6 lg:px-8">
@@ -104,7 +110,7 @@ const AdminDashboard = () => {
               initialData={editingProject}
               onSubmit={handleAddOrUpdateProject}
               onCancel={handleCancel}
-              isSubmitting={projectMutation.isPending}
+              isSubmitting={isMutating}
             />
           </CardContent>
         )}
@@ -112,7 +118,7 @@ const AdminDashboard = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl font-medium">Existing Projects ({projects?.length ?? 0})</CardTitle>
+          <CardTitle className="text-xl font-medium">Existing Projects ({projects.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -126,10 +132,10 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <ProjectTable 
-              projects={projects || []} 
+              projects={projects} 
               onEdit={handleEdit} 
               onDelete={handleDelete} 
-              isDeleting={deleteMutation.isPending}
+              isDeleting={isMutating}
             />
           )}
         </CardContent>

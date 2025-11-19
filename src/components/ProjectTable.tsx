@@ -3,7 +3,6 @@ import { Project } from "@/data/projects";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Edit, Trash2, Loader2 } from "lucide-react";
-import { showSuccess } from "@/utils/toast";
 
 interface ProjectTableProps {
   projects: Project[];
@@ -16,10 +15,8 @@ const ProjectTable: React.FC<ProjectTableProps> = ({ projects, onEdit, onDelete,
   
   const handleDelete = (id: string, title: string) => {
     if (window.confirm(`Are you sure you want to delete the project: "${title}"?`)) {
-      // Trigger mutation in AdminDashboard
+      // Trigger deletion in AdminDashboard
       onDelete(id);
-      // Show success toast immediately, as the mutation is now responsible for the actual deletion and refetching
-      showSuccess(`Deletion request sent for "${title}".`);
     }
   };
 
