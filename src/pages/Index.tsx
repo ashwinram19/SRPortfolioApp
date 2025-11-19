@@ -31,7 +31,6 @@ At ECCI, we view this reporting challenge as an opportunity. Our approach transc
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
-          <p className="text-sm text-muted-foreground">Organized by year and client company.</p>
         </div>
       </main>
     </div>
