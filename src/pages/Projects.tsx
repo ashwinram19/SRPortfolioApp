@@ -6,6 +6,7 @@ import { getProjects } from "@/utils/projectStorage";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSearchParams, Link } from "react-router-dom";
 import { ArrowLeft } from 'lucide-react';
+import BackButton from '@/components/BackButton';
 
 const Projects = () => {
   const [searchParams] = useSearchParams();
@@ -94,13 +95,15 @@ const Projects = () => {
 
   return (
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
-      {companyFilter && (
-        <div className="mb-6">
+      <div className="mb-6">
+        {companyFilter ? (
           <Link to="/companies" className="inline-flex items-center text-primary hover:underline">
             <ArrowLeft className="h-4 w-4 mr-2" /> Back to Companies
           </Link>
-        </div>
-      )}
+        ) : (
+          <BackButton fallbackPath="/portfolio" />
+        )}
+      </div>
       
       <h1 className="text-4xl font-bold text-center mb-4">{title}</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">

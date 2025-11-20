@@ -3,6 +3,7 @@ import { Project } from "@/data/projects";
 import { getProjects } from "@/utils/projectStorage";
 import { Skeleton } from "@/components/ui/skeleton";
 import CompanyCard from "@/components/CompanyCard";
+import BackButton from '@/components/BackButton';
 
 // Define a structure for grouped company data
 interface CompanyGroup {
@@ -71,6 +72,9 @@ const Companies = () => {
   if (isLoading) {
     return (
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <BackButton fallbackPath="/portfolio" />
+        </div>
         <h1 className="text-4xl font-bold text-center mb-4">Projects by Client Company</h1>
         <p className="text-center text-lg text-muted-foreground mb-10">Loading companies...</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -93,6 +97,9 @@ const Companies = () => {
 
   return (
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <BackButton fallbackPath="/portfolio" />
+      </div>
       <h1 className="text-4xl font-bold text-center mb-4">Projects by Client Company</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">
         Explore our Sustainability Reports grouped by the client company.

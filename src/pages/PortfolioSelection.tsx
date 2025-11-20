@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Calendar, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BackButton from '@/components/BackButton';
 
 const PortfolioSelection = () => {
   return (
     <div className="min-h-screen container mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <BackButton fallbackPath="/" />
+      </div>
       <h1 className="text-4xl font-bold text-center mb-4">Explore Our SR Projects</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">
         Choose how you would like to view our portfolio of Sustainability Reports.
