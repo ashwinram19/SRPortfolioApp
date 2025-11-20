@@ -132,6 +132,17 @@ export async function getProjects(): Promise<Project[]> {
   });
 }
 
+export async function getUniqueClientCompanies(): Promise<string[]> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const projects = initializeProjects();
+      const companies = new Set<string>();
+      projects.forEach(p => companies.add(p.clientCompany));
+      resolve(Array.from(companies).sort());
+    }, NETWORK_DELAY / 2); // Faster lookup for UI
+  });
+}
+
 export async function addProject(projectData: Omit<Project, "id">): Promise<Project> {
   return new Promise((resolve) => {
     setTimeout(() => {

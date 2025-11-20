@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { showSuccess, showError } from "@/utils/toast";
 import ImageDropzone from "./ImageDropzone";
 import { Loader2 } from "lucide-react";
+import ClientCompanyCombobox from "./ClientCompanyCombobox";
 
 // Define the schema for validation
 const projectFormSchema = z.object({
@@ -80,7 +81,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
               <FormItem>
                 <FormLabel>Client Company</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., GreenCorp Energy" {...field} disabled={isSubmitting} />
+                  <ClientCompanyCombobox 
+                    value={field.value} 
+                    onChange={field.onChange} 
+                    disabled={isSubmitting} 
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
