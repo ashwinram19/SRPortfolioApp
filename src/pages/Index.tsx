@@ -13,6 +13,11 @@ const Index = () => {
         </Link>
       </header>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center">
+        <img 
+          src="/ecci_logo.png" 
+          alt="ECC International Logo" 
+          className="w-64 h-auto mb-4" 
+        />
         <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-primary">
           ECC International
         </h1>
