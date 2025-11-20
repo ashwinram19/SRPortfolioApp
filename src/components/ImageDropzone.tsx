@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import { Upload, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ interface ImageDropzoneProps {
 
 const ImageDropzone: React.FC<ImageDropzoneProps> = ({ value, onChange, disabled = false }) => {
   const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null); // Use a ref instead of ID
 
   const handleFileRead = (file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -57,12 +58,20 @@ const ImageDropzone: React.FC<ImageDropzoneProps> = ({ value, onChange, disabled
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       handleFileRead(e.target.files[0]);
+      // Reset input value so the same file can be selected again
+      e.target.value = ''; 
     }
   };
 
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
     onChange("/placeholder.svg"); // Reset to default placeholder
+  };
+
+  const handleContainerClick = () => {
+    if (!disabled && fileInputRef.current) {
+      fileInputRef.current.click();
+    }
   };
 
   const displayImage = value && value !== "/placeholder.svg";
@@ -77,10 +86,10 @@ const ImageDropzone: React.FC<ImageDropzoneProps> = ({ value, onChange, disabled
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
-      onClick={() => !disabled && document.getElementById('file-input-dropzone')?.click()}
+      onClick={handleContainerClick} // Use the ref click handler
     >
       <input
-        id="file-input-dropzone"
+        ref={fileInputRef} // Attach ref
         type="file"
         accept="image/*"
         onChange={handleFileSelect}
