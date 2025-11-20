@@ -18,9 +18,6 @@ const Index = () => {
           alt="ECC International Logo" 
           className="w-64 h-auto mb-4" 
         />
-        <h1 className="text-6xl font-extrabold tracking-tight mb-6 text-foreground">
-          ECC International
-        </h1>
         <p className="max-w-3xl text-xl text-gray-600 dark:text-gray-400 mb-10">
           The paramount need for sustainability reporting is driven by non-negotiable corporate responsibility and increasing regulatory requirements (e.g., Philippines SEC guidelines).
 
