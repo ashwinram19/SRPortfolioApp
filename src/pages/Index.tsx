@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils"; // Import cn for utility
 
 const Index = () => {
   return (
@@ -28,7 +29,13 @@ At ECCI, we view this reporting challenge as an opportunity. Our approach transc
         
         <div className="space-y-4">
           <Link to="/projects">
-            <Button size="lg" className="text-lg px-8 py-6">
+            <Button 
+              size="lg" 
+              className={cn(
+                "text-lg px-8 py-6",
+                "bg-foreground text-background hover:bg-foreground/90" // Custom styling for black/white button
+              )}
+            >
               See All SR Projects
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
