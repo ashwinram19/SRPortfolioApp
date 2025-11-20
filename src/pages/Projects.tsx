@@ -97,7 +97,12 @@ const Projects = () => {
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
       <div className="mb-6">
         {companyFilter ? (
-          <Link to="/companies" className="inline-flex items-center text-primary hover:underline">
+          // Use replace=true to prevent the filtered page from staying in history when navigating back to /companies
+          <Link 
+            to="/companies" 
+            className="inline-flex items-center text-primary hover:underline"
+            replace={true} 
+          >
             <ArrowLeft className="h-4 w-4 mr-2" /> Back to Companies
           </Link>
         ) : (
