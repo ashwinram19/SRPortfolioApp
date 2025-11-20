@@ -74,7 +74,7 @@ const Companies = () => {
     return (
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <BackButton fallbackPath="/portfolio" />
+          <BackButton fallbackPath="/" />
         </div>
         <h1 className="text-4xl font-bold text-center mb-4">Projects by Client Company</h1>
         <p className="text-center text-lg text-muted-foreground mb-10">Loading companies...</p>
@@ -99,7 +99,7 @@ const Companies = () => {
   return (
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
       <div className="mb-6">
-        <BackButton fallbackPath="/portfolio" />
+        <BackButton fallbackPath="/" />
       </div>
       <h1 className="text-4xl font-bold text-center mb-4">Projects by Client Company</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">
