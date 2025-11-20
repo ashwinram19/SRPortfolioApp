@@ -48,17 +48,18 @@ const Companies = () => {
         groups.set(companyName, {
           count: 0,
           latestYear: 0,
-          cover: project.coverImageUrl,
+          // Initialize cover using the dedicated company thumbnail if available, otherwise project cover
+          cover: project.companyThumbnailUrl || project.coverImageUrl,
         });
       }
       
       const currentGroup = groups.get(companyName)!;
       currentGroup.count += 1;
       
-      // Update cover if this project is newer
+      // Update cover if this project is newer, prioritizing the dedicated company thumbnail
       if (project.year > currentGroup.latestYear) {
           currentGroup.latestYear = project.year;
-          currentGroup.cover = project.coverImageUrl;
+          currentGroup.cover = project.companyThumbnailUrl || project.coverImageUrl;
       }
     });
 

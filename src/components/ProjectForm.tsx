@@ -18,8 +18,10 @@ const projectFormSchema = z.object({
   clientCompany: z.string().min(2, { message: "Client company must be specified." }),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 1, { message: "Year is invalid." }),
   description: z.string().min(10, { message: "Description must be at least 10 characters." }),
-  // Relaxing validation for coverImageUrl to allow Base64 strings
-  coverImageUrl: z.string().min(1, { message: "Cover image is required." }).default("/placeholder.svg"),
+  // Project Cover Image
+  coverImageUrl: z.string().min(1, { message: "Project cover image is required." }).default("/placeholder.svg"),
+  // Company Thumbnail Image (New Field)
+  companyThumbnailUrl: z.string().min(1, { message: "Company thumbnail is required." }).default("/placeholder.svg"),
   reportPdfUrl: z.string().url({ message: "Must be a valid URL." }).default("#"),
 });
 
@@ -41,6 +43,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
       year: initialData.year,
       description: initialData.description,
       coverImageUrl: initialData.coverImageUrl,
+      companyThumbnailUrl: initialData.companyThumbnailUrl, // Initialize new field
       reportPdfUrl: initialData.reportPdfUrl,
     } : {
       title: "",
@@ -48,12 +51,12 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
       year: new Date().getFullYear(),
       description: "",
       coverImageUrl: "/placeholder.svg",
+      companyThumbnailUrl: "/placeholder.svg", // Default for new project
       reportPdfUrl: "#",
     },
   });
 
   const handleSubmit = (values: ProjectFormValues) => {
-    // Submission logic moved to AdminDashboard via onSubmit prop
     onSubmit(values);
   };
 
@@ -112,23 +115,42 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ initialData, onSubmit, onCanc
           />
         </div>
         
-        <FormField
-          control={form.control}
-          name="coverImageUrl"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Cover Image (Drag & Drop or Click)</FormLabel>
-              <FormControl>
-                <ImageDropzone 
-                  value={field.value} 
-                  onChange={field.onChange} 
-                  disabled={isSubmitting}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="coverImageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Project Cover Image (Drag & Drop or Click)</FormLabel>
+                  <FormControl>
+                    <ImageDropzone 
+                      value={field.value} 
+                      onChange={field.onChange} 
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="companyThumbnailUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Company Thumbnail (Drag & Drop or Click)</FormLabel>
+                  <FormControl>
+                    <ImageDropzone 
+                      value={field.value} 
+                      onChange={field.onChange} 
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
         
         <FormField
           control={form.control}

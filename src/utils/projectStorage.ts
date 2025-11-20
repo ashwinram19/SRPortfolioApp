@@ -44,7 +44,8 @@ const initialMockProjects: Project[] = clientList.map((client, index) => {
     title: `Sustainability Report for ${client}`,
     year: year,
     clientCompany: client,
-    coverImageUrl: "/placeholder.svg", // Placeholder image
+    coverImageUrl: "/placeholder.svg", // Project specific cover image
+    companyThumbnailUrl: "/placeholder.svg", // Company specific thumbnail default
     // Use the map to assign specific URLs based on client and year, defaulting to '#' if not found
     reportPdfUrl: pdfUrlMap[client]?.[year] || "#", 
     description: `Comprehensive ESG performance analysis and strategic recommendations for ${client}. This project focuses on environmental stewardship and social impact.`, // Placeholder description
@@ -83,6 +84,10 @@ function initializeProjects(): Project[] {
   const dynamicProjectIds = new Set<string>();
 
   storedProjects.forEach(p => {
+    // Ensure older stored projects have the new field initialized
+    if (!p.companyThumbnailUrl) {
+        p.companyThumbnailUrl = "/placeholder.svg";
+    }
     storedMap.set(p.id, p);
     // Track all IDs present in storage
     dynamicProjectIds.add(p.id);
