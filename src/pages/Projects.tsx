@@ -4,8 +4,13 @@ import ProjectCard from "@/components/ProjectCard";
 import { Separator } from "@/components/ui/separator";
 import { getProjects } from "@/utils/projectStorage";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSearchParams, Link } from "react-router-dom";
+import { ArrowLeft } from 'lucide-react';
 
 const Projects = () => {
+  const [searchParams] = useSearchParams();
+  const companyFilter = searchParams.get('company');
+
   const [allProjects, setAllProjects] = useState<Project[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -27,14 +32,23 @@ const Projects = () => {
     fetchProjects();
   }, []);
 
-  // Group projects by year
+  // Filter projects based on companyFilter
+  const filteredProjects = useMemo(() => {
+    if (!allProjects) return [];
+    if (!companyFilter) return allProjects;
+    
+    return allProjects.filter(p => p.clientCompany === companyFilter);
+  }, [allProjects, companyFilter]);
+
+
+  // Group filtered projects by year
   const projectsByYear = useMemo(() => {
-    if (!allProjects) return {};
+    if (filteredProjects.length === 0) return {};
 
     const groups: Record<number, Project[]> = {};
     
     // Sort projects by year descending first
-    const sortedProjects = [...allProjects].sort((a, b) => b.year - a.year);
+    const sortedProjects = [...filteredProjects].sort((a, b) => b.year - a.year);
 
     sortedProjects.forEach(project => {
       if (!groups[project.year]) {
@@ -43,14 +57,22 @@ const Projects = () => {
       groups[project.year].push(project);
     });
     return groups;
-  }, [allProjects]);
+  }, [filteredProjects]);
 
   const years = Object.keys(projectsByYear).map(Number).sort((a, b) => b - a);
+
+  const title = companyFilter 
+    ? `SR Projects for ${companyFilter}` 
+    : "Our SR Projects Portfolio";
+  
+  const subtitle = companyFilter
+    ? `Showing ${filteredProjects.length} reports.`
+    : "Showcasing our commitment to Social Responsibility through impactful projects.";
 
   if (isLoading) {
     return (
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold text-center mb-4">Our SR Projects Portfolio</h1>
+        <h1 className="text-4xl font-bold text-center mb-4">{title}</h1>
         <p className="text-center text-lg text-muted-foreground mb-10">Loading projects...</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {[...Array(8)].map((_, i) => (
@@ -72,9 +94,17 @@ const Projects = () => {
 
   return (
     <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
-      <h1 className="text-4xl font-bold text-center mb-4">Our SR Projects Portfolio</h1>
+      {companyFilter && (
+        <div className="mb-6">
+          <Link to="/companies" className="inline-flex items-center text-primary hover:underline">
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back to Companies
+          </Link>
+        </div>
+      )}
+      
+      <h1 className="text-4xl font-bold text-center mb-4">{title}</h1>
       <p className="text-center text-lg text-muted-foreground mb-10">
-        Showcasing our commitment to Social Responsibility through impactful projects.
+        {subtitle}
       </p>
 
       {years.map(year => (
@@ -92,9 +122,9 @@ const Projects = () => {
         </div>
       ))}
       
-      {allProjects.length === 0 && (
+      {filteredProjects.length === 0 && (
         <div className="text-center py-20">
-          <p className="text-xl text-muted-foreground">No projects found.</p>
+          <p className="text-xl text-muted-foreground">No projects found for {companyFilter || 'this selection'}.</p>
         </div>
       )}
     </div>
