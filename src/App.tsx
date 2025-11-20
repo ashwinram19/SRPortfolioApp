@@ -5,6 +5,7 @@ import Index from "./pages/Index";
 import Projects from "./pages/Projects";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import PortfolioSelection from "./pages/PortfolioSelection";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -13,6 +14,7 @@ const App = () => (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Index />} />
+        <Route path="/portfolio" element={<PortfolioSelection />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />

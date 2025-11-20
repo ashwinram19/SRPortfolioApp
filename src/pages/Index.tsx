@@ -28,13 +28,13 @@ At ECCI, we view this reporting challenge as an opportunity. Our approach transc
         </p>
         
         <div className="space-y-4">
-          <Link to="/projects">
+          <Link to="/portfolio">
             <Button 
               size="lg" 
               // Using default primary button styling which now uses the dark green color
               className="text-lg px-8 py-6"
             >
-              See All SR Projects
+              Explore SR Projects
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
