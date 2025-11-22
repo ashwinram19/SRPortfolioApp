@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PlusCircle, Loader2 } from "lucide-react";
 import { showSuccess, showError } from "@/utils/toast";
+import BackButton from "@/components/BackButton"; // Added BackButton import
 
 const AdminDashboard = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -91,6 +92,9 @@ const AdminDashboard = () => {
 
   return (
     <div className="container mx-auto py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <BackButton fallbackPath="/admin/login" />
+      </div>
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard: Project Management</h1>
 
       <Card className="mb-8">
