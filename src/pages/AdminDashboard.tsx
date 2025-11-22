@@ -93,7 +93,7 @@ const AdminDashboard = () => {
   return (
     <div className="container mx-auto py-10 px-4 sm:px-6 lg:px-8">
       <div className="mb-6">
-        <BackButton fallbackPath="/admin/login" />
+        <BackButton fallbackPath="/admin/login" forceFallback={true} />
       </div>
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard: Project Management</h1>
 

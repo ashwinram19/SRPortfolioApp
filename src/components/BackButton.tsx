@@ -6,14 +6,18 @@ import { ArrowLeft } from 'lucide-react';
 interface BackButtonProps {
   fallbackPath?: string;
   className?: string;
+  forceFallback?: boolean;
 }
 
-const BackButton: React.FC<BackButtonProps> = ({ fallbackPath = '/', className }) => {
+const BackButton: React.FC<BackButtonProps> = ({ fallbackPath = '/', className, forceFallback = false }) => {
   const navigate = useNavigate();
 
   const handleBack = () => {
-    // Check if there is history to go back to
-    if (window.history.length > 1) {
+    if (forceFallback) {
+      // Always navigate to the fallback path if forced
+      navigate(fallbackPath);
+    } else if (window.history.length > 1) {
+      // Check if there is history to go back to
       navigate(-1);
     } else {
       // Fallback to a specific path if no history exists (e.g., direct link access)
